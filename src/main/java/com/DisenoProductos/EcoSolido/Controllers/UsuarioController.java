@@ -1,6 +1,10 @@
 package com.DisenoProductos.EcoSolido.Controllers;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import com.DisenoProductos.EcoSolido.Models.DTOs.*;
 import com.DisenoProductos.EcoSolido.Services.UsuarioService;
@@ -24,6 +28,12 @@ public class UsuarioController {
 
     @Operation(summary = "Registra un usuario validando su DNI", tags = "Autenticación")
     @SecurityRequirements
+    @ApiResponses({
+            @ApiResponse(responseCode = "201", description = "Cuenta creada",
+                    content = @Content(schema = @Schema(implementation = CrearUsuarioResponseDTO.class))),
+            @ApiResponse(responseCode = "400", description = "Datos inválidos, usuario, correo, teléfono o documento ya registrados, o DNI que no coincide con RENIEC",
+                    content = @Content(schema = @Schema(type = "string", example = "El DNI no coincide con los nombres y apellidos registrados en RENIEC")))
+    })
     @PostMapping("/registrar")
     public ResponseEntity<?> registrarUsuario(@Valid @RequestBody CrearUsuarioRequestDTO usuarioRequestDTO) {
         try {
@@ -39,6 +49,14 @@ public class UsuarioController {
 
     @Operation(summary = "Inicia sesión y devuelve el token JWT", tags = "Autenticación")
     @SecurityRequirements
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Credenciales correctas; devuelve el token JWT y el rol",
+                    content = @Content(schema = @Schema(implementation = LoginResponseDTO.class))),
+            @ApiResponse(responseCode = "400", description = "Falta el usuario o la contraseña",
+                    content = @Content(schema = @Schema(type = "string", example = "El nombre de usuario es obligatorio"))),
+            @ApiResponse(responseCode = "401", description = "Usuario o contraseña incorrectos",
+                    content = @Content(schema = @Schema(type = "string", example = "Usuario o contraseña incorrectos")))
+    })
     @PostMapping("/autenticar")
     public ResponseEntity<?> autenticarUsuario(@Valid @RequestBody LoginRequestDTO requestDTO) {
         try {

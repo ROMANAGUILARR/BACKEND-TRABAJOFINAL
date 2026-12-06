@@ -1,9 +1,15 @@
 package com.DisenoProductos.EcoSolido.Controllers;
 
 import com.DisenoProductos.EcoSolido.Models.DTOs.CuadrillaRequestDTO;
+import com.DisenoProductos.EcoSolido.Models.DTOs.CuadrillaResponseDTO;
+import com.DisenoProductos.EcoSolido.Models.DTOs.ErrorRespuestaDTO;
 import com.DisenoProductos.EcoSolido.Models.DTOs.TrabajadorRequestDTO;
 import com.DisenoProductos.EcoSolido.Services.CuadrillaService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -27,6 +33,14 @@ public class CuadrillaController {
     }
 
     @Operation(summary = "Crea una cuadrilla")
+    @ApiResponses({
+            @ApiResponse(responseCode = "201", description = "Cuadrilla creada",
+                    content = @Content(schema = @Schema(implementation = CuadrillaResponseDTO.class))),
+            @ApiResponse(responseCode = "400", description = "Nombre vacío o demasiado largo",
+                    content = @Content(schema = @Schema(type = "string", example = "El nombre de la cuadrilla es obligatorio"))),
+            @ApiResponse(responseCode = "403", description = "Sin token válido o sin el rol requerido", content = @Content),
+            @ApiResponse(responseCode = "409", description = "Ya existe una cuadrilla con ese nombre", content = @Content(schema = @Schema(implementation = ErrorRespuestaDTO.class)))
+    })
     @PostMapping
     public ResponseEntity<?> crear(@Valid @RequestBody CuadrillaRequestDTO body) {
         return ResponseEntity.status(HttpStatus.CREATED).body(cuadrillaService.crear(body));
