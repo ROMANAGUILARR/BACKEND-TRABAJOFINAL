@@ -508,6 +508,8 @@ public class IncidenciaService  {
                         .collect(Collectors.toList())
         );
         dto.setDireccionTexto(incidencia.getDireccionTexto());
+        dto.setLatitud(incidencia.getLatitud());
+        dto.setLongitud(incidencia.getLongitud());
         CuadrillaEntity cuadrilla = incidencia.getCuadrilla();
         if (cuadrilla != null) {
             dto.setIdCuadrilla(cuadrilla.getIdCuadrilla());

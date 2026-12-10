@@ -10,6 +10,8 @@ public class SeguirIncidenciaResponseDTO {
     private String fecha;
     private String categoria;
     private String direccionTexto;
+    private Double latitud;
+    private Double longitud;
     private String nombreUsuario;
     private String reportadoPor;
     // Atención de la incidencia
@@ -73,6 +75,18 @@ public class SeguirIncidenciaResponseDTO {
     }
     public void setCategoria(String categoria) {
         this.categoria = categoria;
+    }
+    public Double getLatitud() {
+        return latitud;
+    }
+    public void setLatitud(Double latitud) {
+        this.latitud = latitud;
+    }
+    public Double getLongitud() {
+        return longitud;
+    }
+    public void setLongitud(Double longitud) {
+        this.longitud = longitud;
     }
     public String getDireccionTexto() {
         return direccionTexto;
